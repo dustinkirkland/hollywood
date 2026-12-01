@@ -16,7 +16,7 @@
 
 command -v htop >/dev/null 2>&1 || exit 1
 
-trap "pkill -9 -f lib/hollywood/ >/dev/null 2>&1; exit" INT
+trap 'exit' INT TERM HUP
 while true; do
 	htop
 done
